@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>地震小勇士 - 家校地震避险AI情景模拟</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- 顶部标题栏 -->
+    <header>
+        <div class="logo">🛡️ 地震小勇士</div>
+        <div class="subtitle">AI情景模拟演练系统</div>
+    </header>
+
+    <!-- 第1页：首页（选择场景） -->
+    <div id="page-home" class="page active">
+        <div class="welcome-box">
+            <h1>🌍 家校地震避险大挑战</h1>
+            <p>选择你想演练的场景，成为避险小勇士！</p>
+        </div>
+        
+        <div class="scene-grid">
+            <div class="scene-card" onclick="startScene('classroom')">
+                <img src="images/classroom.jpg" alt="教室">
+                <div class="scene-name">🏫 教室</div>
+            </div>
+            <div class="scene-card" onclick="startScene('hallway')">
+                <img src="images/hallway.jpg" alt="走廊">
+                <div class="scene-name">🚶 走廊楼梯</div>
+            </div>
+            <div class="scene-card" onclick="startScene('home')">
+                <img src="images/home.jpg" alt="家中">
+                <div class="scene-name">🏠 家中客厅</div>
+            </div>
+            <div class="scene-card" onclick="startScene('outdoor')">
+                <img src="images/outdoor.jpg" alt="户外">
+                <div class="scene-name">🌳 户外操场</div>
+            </div>
+            <div style="text-align: center; margin-top: 30px;">
+                <button class="btn-primary" onclick="showPage('page-tips')" style="font-size: 18px; padding: 15px 40px;">
+                    📚 地震避险知识库
+                </button>
+                <p style="font-size: 14px; color: #666; margin-top: 10px;">先学习知识，再挑战演练！</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 第2页：情景演练（题目） -->
+    <div id="page-quiz" class="page">
+        <div class="progress-bar">
+            <div class="progress-fill" id="progress-fill"></div>
+            <span id="progress-text">第 1 / 3 题</span>
+        </div>
+        
+        <div class="quiz-box">
+            <div class="situation-img">
+                <img id="quiz-img" src="" alt="场景">
+            </div>
+            <div class="situation-text" id="situation-text">
+                <!-- 情景描述插入这里 -->
+            </div>
+            
+            <div class="options-box" id="options-box">
+                <!-- 选项按钮插入这里 -->
+            </div>
+        </div>
+    </div>
+
+    <!-- 第3页：答题反馈 -->
+    <div id="page-feedback" class="page">
+        <div class="feedback-box" id="feedback-box">
+            <!-- 反馈内容插入这里 -->
+        </div>
+        <button class="btn-primary" onclick="nextQuestion()">下一题 →</button>
+    </div>
+
+    <!-- 第4页：最终报告 -->
+    <div id="page-report" class="page">
+        <div class="report-box">
+            <h2>📊 我的避险演练报告</h2>
+            <div class="score-circle">
+                <span id="score-num">0</span>
+                <small>分</small>
+            </div>
+            
+            <div class="report-section">
+                <h3>🎯 知识掌握情况</h3>
+                <div id="report-details"></div>
+            </div>
+            
+            <div class="report-section">
+                <h3>🏠 家庭应急建议</h3>
+                <div class="tip-card">
+                    <p>根据你的表现，AI为你生成家庭建议：</p>
+                    <ul id="home-tips"></ul>
+                </div>
+            </div>
+            
+            <div class="btn-group">
+                <button class="btn-primary" onclick="location.reload()">再练一次</button>
+                <button class="btn-secondary" onclick="window.print()">打印报告</button>
+                <button class="btn-primary" onclick="showPage('page-tips')" style="background: #4CAF50;">📚 查看知识库</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 第5页：知识库（丰富版） -->
+    <div id="page-tips" class="page">
+        <h2>📚 地震避险知识宝库</h2>
+        <p class="tips-subtitle">符合《中小学公共安全教育指导纲要》，科学准确，牢记于心</p>
+
+        <!-- 模块1：震前准备 -->
+        <div class="tips-section">
+            <h3>🎒 一、震前准备：有备无患</h3>
+            <div class="tip-grid">
+                <div class="tip-card wide">
+                    <div class="tip-icon">🎒</div>
+                    <b>家庭应急包</b>
+                    <ul class="tip-list">
+                        <li>💧 饮用水：每人每天3升，至少备3天</li>
+                        <li>🔦 手电筒+备用电池（蜡烛不安全）</li>
+                        <li>🍫 压缩饼干、巧克力等高热量食品</li>
+                        <li>💊 常用药品：创可贴、碘伏、退烧药</li>
+                        <li>📻 应急收音机（获取官方救援信息）</li>
+                        <li>🧥 保暖衣物与雨衣</li>
+                    </ul>
+                </div>
+                <div class="tip-card wide interactive-card">
+                    <div class="tip-icon">🗺️</div>
+                    <b>绘制家庭避险图 — 互动演练</b>
+                    <p style="margin-bottom:15px;">和家长一起找出家里<strong>最安全的三角空间</strong>。👇 <strong>点击房间里的位置</strong>，检验你的避险知识！</p>
+                    
+                    <div class="room-game" id="room-game">
+                        <div class="room-container">
+                            <div class="furniture bed" data-id="bed" data-type="danger" data-reason="床边可能被坠落的物品砸中，且床垫可能移动，不要选！">🛏️ 床</div>
+                            <div class="furniture window" data-id="window" data-type="danger" data-reason="玻璃窗可能破碎飞溅，造成割伤，非常危险！">🪟 窗户</div>
+                            <div class="furniture lamp" data-id="lamp" data-type="danger" data-reason="吊灯可能坠落，下方是死亡地带，绝对避开！">💡 吊灯</div>
+                            <div class="furniture table" data-id="table" data-type="safe" data-reason="坚固餐桌旁可形成三角空间，伏地、遮挡、手抓牢！">🪑 餐桌</div>
+                            <div class="furniture corner" data-id="corner" data-type="safe" data-reason="承重墙墙角形成天然三角空间，结构最稳固！">🧱 墙角</div>
+                            <div class="furniture bathroom" data-id="bathroom" data-type="safe" data-reason="卫生间管道多、空间小，结构相对结实，是避险好选择！">🚿 卫生间</div>
+                        </div>
+                        
+                        <div class="game-feedback" id="game-feedback">
+                            <p>点击上方房间内的不同位置，学习避险知识！</p>
+                        </div>
+                        
+                        <div class="game-progress">
+                            已找到安全区：<span id="safe-found">0</span> / 3 | 
+                            已识别危险区：<span id="danger-found">0</span> / 3
+                        </div>
+                        
+                        <button class="btn-restart" onclick="resetRoomGame()" style="display:none;" id="btn-restart">🔄 再玩一次</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 模块2：震时避险（分场景） -->
+        <div class="tips-section">
+            <h3>⚠️ 二、震时避险：不同场景怎么做？</h3>
+            
+            <div class="scene-tabs">
+                <div class="scene-tab active" onclick="switchTab(this, 'tab-classroom')">🏫 教室</div>
+                <div class="scene-tab" onclick="switchTab(this, 'tab-home')">🏠 家中</div>
+                <div class="scene-tab" onclick="switchTab(this, 'tab-outdoor')">🌳 户外</div>
+                <div class="scene-tab" onclick="switchTab(this, 'tab-public')">🏬 公共场所</div>
+            </div>
+
+            <!-- 教室场景 -->
+            <div id="tab-classroom" class="tab-content active">
+                <div class="tip-grid">
+                    <div class="tip-card">
+                        <div class="tip-icon">🧎</div>
+                        <b>第一步：伏地</b>
+                        <p>迅速蹲下或坐下，降低重心，防止摔倒。不要站立或奔跑！</p>
+                    </div>
+                    <div class="tip-card">
+                        <div class="tip-icon">🙆</div>
+                        <b>第二步：遮挡</b>
+                        <p>用书包、书本或双手护住<strong>后脑勺和颈部</strong>，闭眼防灰尘。</p>
+                    </div>
+                    <div class="tip-card">
+                        <div class="tip-icon">✊</div>
+                        <b>第三步：手抓牢</b>
+                        <p>紧紧抓住桌腿，随桌子一起移动，不要离开遮挡物。</p>
+                    </div>
+                    <div class="tip-card highlight">
+                        <div class="tip-icon">🚪</div>
+                        <b>撤离时机</b>
+                        <p>主震过后，听从老师指挥，<strong>有序排队</strong>撤离。不要推挤、不要跳窗、不要逆着人流走。</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 家中场景 -->
+            <div id="tab-home" class="tab-content">
+                <div class="tip-grid">
+                    <div class="tip-card">
+                        <div class="tip-icon">🛏️</div>
+                        <b>卧室</b>
+                        <p>用枕头护头，躲在床侧或床下。夜间不要摸黑奔跑，容易被碎玻璃扎伤。</p>
+                    </div>
+                    <div class="tip-card">
+                        <div class="tip-icon">🍳</div>
+                        <b>厨房</b>
+                        <p>先关火关气！再躲到餐桌下。远离热锅、菜刀和易碎碗柜。</p>
+                    </div>
+                    <div class="tip-card">
+                        <div class="tip-icon">🛋️</div>
+                        <b>客厅</b>
+                        <p>躲在坚固沙发旁，远离电视机、书架和玻璃窗。不要乘坐电梯！</p>
+                    </div>
+                    <div class="tip-card highlight">
+                        <div class="tip-icon">🚫</div>
+                        <b>家中禁区</b>
+                        <p>❌ 阳台 ❌ 电梯 ❌ 吊灯下方 ❌ 玻璃门旁边</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 户外场景 -->
+            <div id="tab-outdoor" class="tab-content">
+                <div class="tip-grid">
+                    <div class="tip-card wide">
+                        <div class="tip-icon">🏃</div>
+                        <b>户外避险口诀</b>
+                        <p>远离高楼和围墙，避开电线和广告牌。<br>跑到空旷蹲下来，书包护头别乱窜。<br><span style="color:#f44336">绝对不要</span>返回室内拿东西！</p>
+                    </div>
+                    <div class="tip-card">
+                        <div class="tip-icon">🌊</div>
+                        <b>河边/湖边</b>
+                        <p>迅速远离水岸，地震可能引发水浪或地面塌陷。</p>
+                    </div>
+                    <div class="tip-card">
+                        <div class="tip-icon">🌉</div>
+                        <b>桥梁/高架</b>
+                        <p>尽快离开，到桥下开阔地带蹲下。桥梁在地震中容易断裂。</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 公共场所 -->
+            <div id="tab-public" class="tab-content">
+                <div class="tip-grid">
+                    <div class="tip-card">
+                        <div class="tip-icon">🎬</div>
+                        <b>影院/体育馆</b>
+                        <p>蹲下躲在座椅旁，等震动停止后，从安全出口有序撤离，不要拥挤。</p>
+                    </div>
+                    <div class="tip-card">
+                        <div class="tip-icon">🛒</div>
+                        <b>商场/超市</b>
+                        <p>远离货架和玻璃柜台，躲到立柱旁或结实的柜台下，护住头部。</p>
+                    </div>
+                    <div class="tip-card wide">
+                        <div class="tip-icon">🚌</div>
+                        <b>乘坐交通工具</b>
+                        <p>抓牢扶手，降低重心。地震停止后听从司机指挥，有序下车到空旷处。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 模块3：震后自救 -->
+        <div class="tips-section">
+            <h3>🆘 三、震后自救：被困怎么办？</h3>
+            <div class="tip-grid">
+                <div class="tip-card">
+                    <div class="tip-icon">💡</div>
+                    <b>保存体力</b>
+                    <p>不要大声哭喊，用石块或金属管<strong>有节奏地敲击</strong>管道或墙壁，发出求救信号。</p>
+                </div>
+                <div class="tip-card">
+                    <div class="tip-icon">🧱</div>
+                    <b>扩大空间</b>
+                    <p>小心搬开身边杂物，扩大活动空间。但不要勉强搬动太大重物，防止二次坍塌。</p>
+                </div>
+                <div class="tip-card">
+                    <div class="tip-icon">🌬️</div>
+                    <b>保持呼吸</b>
+                    <p>用湿毛巾或衣物捂住口鼻，防止吸入灰尘。寻找水源，节约饮用。</p>
+                </div>
+                <div class="tip-card highlight">
+                    <div class="tip-icon">⚡</div>
+                    <b>撤离后注意</b>
+                    <p>远离断壁残垣；不触摸裸露电线；不随便喝生水；听从救援人员和老师的安排。</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 模块4：常见误区纠正 -->
+        <div class="tips-section">
+            <h3>❌ 四、常见误区纠正</h3>
+            <div class="myth-grid">
+                <div class="myth-card wrong">
+                    <div class="myth-tag">❌ 错误</div>
+                    <p>地震时赶紧跳楼逃生，低楼层没事</p>
+                </div>
+                <div class="myth-card right">
+                    <div class="myth-tag">✅ 正确</div>
+                    <p>即使一楼也不能跳！应就近躲避在坚固物旁，震后有序撤离</p>
+                </div>
+                
+                <div class="myth-card wrong">
+                    <div class="myth-tag">❌ 错误</div>
+                    <p>乘电梯快速下楼</p>
+                </div>
+                <div class="myth-card right">
+                    <div class="myth-tag">✅ 正确</div>
+                    <p>地震时电梯可能停运或坠落，必须走楼梯</p>
+                </div>
+
+                <div class="myth-card wrong">
+                    <div class="myth-tag">❌ 错误</div>
+                    <p>躲在桌子正下方最安全</p>
+                </div>
+                <div class="myth-card right">
+                    <div class="myth-tag">✅ 正确</div>
+                    <p>应躲在桌子<strong>旁边</strong>（三角空间），而非正下方，防止桌子被压垮</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 模块5：记忆口诀 -->
+        <div class="tips-section">
+            <h3>🎯 五、避险记忆口诀</h3>
+            <div class="rhyme-box">
+                <p>🌍 地震来了不要慌，紧急避险有良方</p>
+                <p>🧎 课桌沙发可遮挡，远离窗户和围墙</p>
+                <p>🙆 护住头颈闭上眼，伏地抓牢等震停</p>
+                <p>🏃 主震过去别急回，有序撤离听指挥</p>
+                <p>🆘 万一被困别哭喊，敲击管道传信号</p>
+                <p>💪 科学避险记心间，我是避险小勇士！</p>
+            </div>
+        </div>
+
+        <div class="btn-group" style="margin-top: 30px;">
+            <button class="btn-primary" onclick="showPage('page-home')">🏠 返回首页</button>
+            <button class="btn-secondary" onclick="startScene('classroom')">🎮 开始演练</button>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
